@@ -1,6 +1,5 @@
-name: "Update Python dependencies"
-
-pipelineid: python_dependencies
+name: "Update yt_dlp"
+pipelineid: python_dependencies_yt_dlp
 
 scms:
   updatecli:
@@ -19,34 +18,6 @@ sources:
       name: yt_dlp
       versionfilter:
         kind: latest
-  ruamel_yaml:
-    name: Get latest ruamel.yaml version from PyPI
-    kind: pypi
-    spec:
-      name: ruamel.yaml
-      versionfilter:
-        kind: latest
-  pillow:
-    name: Get latest Pillow version from PyPI
-    kind: pypi
-    spec:
-      name: Pillow
-      versionfilter:
-        kind: latest
-  sphinx:
-    name: Get latest Sphinx version from PyPI
-    kind: pypi
-    spec:
-      name: sphinx
-      versionfilter:
-        kind: latest
-  furo:
-    name: Get latest furo version from PyPI
-    kind: pypi
-    spec:
-      name: furo
-      versionfilter:
-        kind: latest
 
 targets:
   setup_py_yt_dlp:
@@ -59,6 +30,29 @@ targets:
       file: setup.py
       matchpattern: '(yt_dlp==)[\d.]+'
       replacepattern: '${1}{{ source "yt_dlp" }}'
+---
+name: "Update ruamel.yaml"
+pipelineid: python_dependencies_ruamel_yaml
+
+scms:
+  updatecli:
+    kind: github
+    spec:
+      branch: master
+      owner: nodiscc
+      repository: hecat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+
+sources:
+  ruamel_yaml:
+    name: Get latest ruamel.yaml version from PyPI
+    kind: pypi
+    spec:
+      name: ruamel.yaml
+      versionfilter:
+        kind: latest
+
+targets:
   setup_py_ruamel_yaml:
     name: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
     kind: file
@@ -69,6 +63,29 @@ targets:
       file: setup.py
       matchpattern: '(ruamel\.yaml==)[\d.]+'
       replacepattern: '${1}{{ source "ruamel_yaml" }}'
+---
+name: "Update Pillow"
+pipelineid: python_dependencies_pillow
+
+scms:
+  updatecli:
+    kind: github
+    spec:
+      branch: master
+      owner: nodiscc
+      repository: hecat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+
+sources:
+  pillow:
+    name: Get latest Pillow version from PyPI
+    kind: pypi
+    spec:
+      name: Pillow
+      versionfilter:
+        kind: latest
+
+targets:
   setup_py_pillow:
     name: 'deps: update Pillow to {{ source "pillow" }}'
     kind: file
@@ -79,6 +96,29 @@ targets:
       file: setup.py
       matchpattern: '(Pillow==)[\d.]+'
       replacepattern: '${1}{{ source "pillow" }}'
+---
+name: "Update sphinx"
+pipelineid: python_dependencies_sphinx
+
+scms:
+  updatecli:
+    kind: github
+    spec:
+      branch: master
+      owner: nodiscc
+      repository: hecat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+
+sources:
+  sphinx:
+    name: Get latest Sphinx version from PyPI
+    kind: pypi
+    spec:
+      name: sphinx
+      versionfilter:
+        kind: latest
+
+targets:
   setup_py_sphinx:
     name: 'deps: update sphinx to {{ source "sphinx" }}'
     kind: file
@@ -89,6 +129,29 @@ targets:
       file: setup.py
       matchpattern: '(sphinx==)[\d.]+'
       replacepattern: '${1}{{ source "sphinx" }}'
+---
+name: "Update furo"
+pipelineid: python_dependencies_furo
+
+scms:
+  updatecli:
+    kind: github
+    spec:
+      branch: master
+      owner: nodiscc
+      repository: hecat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+
+sources:
+  furo:
+    name: Get latest furo version from PyPI
+    kind: pypi
+    spec:
+      name: furo
+      versionfilter:
+        kind: latest
+
+targets:
   setup_py_furo:
     name: 'deps: update furo to {{ source "furo" }}'
     kind: file
