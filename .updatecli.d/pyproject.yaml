@@ -9,6 +9,8 @@ scms:
       owner: nodiscc
       repository: hecat
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      commitmessage:
+        type: deps
 
 sources:
   yt_dlp:
@@ -48,6 +50,8 @@ scms:
       owner: nodiscc
       repository: hecat
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      commitmessage:
+        type: deps
 
 sources:
   ruamel_yaml:
@@ -87,6 +91,8 @@ scms:
       owner: nodiscc
       repository: hecat
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      commitmessage:
+        type: deps
 
 sources:
   pillow:
@@ -126,6 +132,8 @@ scms:
       owner: nodiscc
       repository: hecat
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      commitmessage:
+        type: deps
 
 sources:
   sphinx:
@@ -165,6 +173,8 @@ scms:
       owner: nodiscc
       repository: hecat
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      commitmessage:
+        type: deps
 
 sources:
   furo:
