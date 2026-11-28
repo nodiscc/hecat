@@ -4,10 +4,12 @@ pipelineid: python_dependencies
 
 scms:
   updatecli:
-    kind: git
+    kind: github
     spec:
       branch: master
-      url: https://x-access-token:{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}@github.com/nodiscc/hecat.git
+      owner: nodiscc
+      repository: hecat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
 
 sources:
   yt_dlp:
