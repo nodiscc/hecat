@@ -39,6 +39,8 @@ actions:
     scmid: updatecli
     kind: github/pullrequest
     title: 'deps: update yt_dlp to {{ source "yt_dlp" }}'
+    reviewers:
+      - nodiscc
 ---
 name: "Update ruamel.yaml"
 pipelineid: python_dependencies_ruamel_yaml
@@ -81,6 +83,8 @@ actions:
     scmid: updatecli
     kind: github/pullrequest
     title: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
+    reviewers:
+      - nodiscc
 ---
 name: "Update Pillow"
 pipelineid: python_dependencies_pillow
@@ -123,6 +127,8 @@ actions:
     scmid: updatecli
     kind: github/pullrequest
     title: 'deps: update Pillow to {{ source "pillow" }}'
+    reviewers:
+      - nodiscc
 ---
 name: "Update sphinx"
 pipelineid: python_dependencies_sphinx
@@ -165,6 +171,8 @@ actions:
     scmid: updatecli
     kind: github/pullrequest
     title: 'deps: update sphinx to {{ source "sphinx" }}'
+    reviewers:
+      - nodiscc
 ---
 name: "Update furo"
 pipelineid: python_dependencies_furo
@@ -207,3 +215,5 @@ actions:
     scmid: updatecli
     kind: github/pullrequest
     title: 'deps: update furo to {{ source "furo" }}'
+    reviewers:
+      - nodiscc
