@@ -1,0 +1,43 @@
+name: "Update yt_dlp"
+pipelineid: python_dependencies_yt_dlp
+
+scms:
+  updatecli:
+    kind: github
+    spec:
+      branch: master
+      owner: nodiscc
+      repository: hecat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      commitmessage:
+        type: deps
+        hidecredit: true
+
+sources:
+  yt_dlp:
+    name: Get latest yt_dlp version from PyPI
+    kind: pypi
+    spec:
+      name: yt_dlp
+      versionfilter:
+        kind: latest
+
+targets:
+  setup_py_yt_dlp:
+    name: 'deps: update yt_dlp to {{ source "yt_dlp" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: yt_dlp
+    disableconditions: true
+    spec:
+      file: setup.py
+      matchpattern: '(yt_dlp==)[\d.]+'
+      replacepattern: '${1}{{ source "yt_dlp" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
+    title: 'deps: update yt_dlp to {{ source "yt_dlp" }}'
+    reviewers:
+      - nodiscc

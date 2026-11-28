@@ -1,0 +1,43 @@
+name: "Update ruamel.yaml"
+pipelineid: python_dependencies_ruamel_yaml
+
+scms:
+  updatecli:
+    kind: github
+    spec:
+      branch: master
+      owner: nodiscc
+      repository: hecat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      commitmessage:
+        type: deps
+        hidecredit: true
+
+sources:
+  ruamel_yaml:
+    name: Get latest ruamel.yaml version from PyPI
+    kind: pypi
+    spec:
+      name: ruamel.yaml
+      versionfilter:
+        kind: latest
+
+targets:
+  setup_py_ruamel_yaml:
+    name: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: ruamel_yaml
+    disableconditions: true
+    spec:
+      file: setup.py
+      matchpattern: '(ruamel\.yaml==)[\d.]+'
+      replacepattern: '${1}{{ source "ruamel_yaml" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
+    title: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
+    reviewers:
+      - nodiscc

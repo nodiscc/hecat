@@ -1,0 +1,43 @@
+name: "Update Pillow"
+pipelineid: python_dependencies_pillow
+
+scms:
+  updatecli:
+    kind: github
+    spec:
+      branch: master
+      owner: nodiscc
+      repository: hecat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      commitmessage:
+        type: deps
+        hidecredit: true
+
+sources:
+  pillow:
+    name: Get latest Pillow version from PyPI
+    kind: pypi
+    spec:
+      name: Pillow
+      versionfilter:
+        kind: latest
+
+targets:
+  setup_py_pillow:
+    name: 'deps: update Pillow to {{ source "pillow" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: pillow
+    disableconditions: true
+    spec:
+      file: setup.py
+      matchpattern: '(Pillow==)[\d.]+'
+      replacepattern: '${1}{{ source "pillow" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
+    title: 'deps: update Pillow to {{ source "pillow" }}'
+    reviewers:
+      - nodiscc
