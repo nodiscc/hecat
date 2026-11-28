@@ -7,7 +7,7 @@ scms:
     kind: git
     spec:
       branch: master
-      url: https://github.com/nodiscc/hecat.git
+      url: https://x-access-token:{{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}@github.com/nodiscc/hecat.git
 
 sources:
   yt_dlp:
