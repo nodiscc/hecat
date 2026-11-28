@@ -2,6 +2,13 @@ name: "Update Python dependencies"
 
 pipelineid: python_dependencies
 
+scms:
+  updatecli:
+    kind: git
+    spec:
+      branch: master
+      url: https://github.com/nodiscc/hecat.git
+
 sources:
   yt_dlp:
     name: Get latest yt_dlp version from PyPI
@@ -43,6 +50,7 @@ targets:
   setup_py_yt_dlp:
     name: 'deps: update yt_dlp to {{ source "yt_dlp" }}'
     kind: file
+    scmid: updatecli
     sourceid: yt_dlp
     disableconditions: true
     spec:
@@ -52,6 +60,7 @@ targets:
   setup_py_ruamel_yaml:
     name: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
     kind: file
+    scmid: updatecli
     sourceid: ruamel_yaml
     disableconditions: true
     spec:
@@ -61,6 +70,7 @@ targets:
   setup_py_pillow:
     name: 'deps: update Pillow to {{ source "pillow" }}'
     kind: file
+    scmid: updatecli
     sourceid: pillow
     disableconditions: true
     spec:
@@ -70,6 +80,7 @@ targets:
   setup_py_sphinx:
     name: 'deps: update sphinx to {{ source "sphinx" }}'
     kind: file
+    scmid: updatecli
     sourceid: sphinx
     disableconditions: true
     spec:
@@ -79,6 +90,7 @@ targets:
   setup_py_furo:
     name: 'deps: update furo to {{ source "furo" }}'
     kind: file
+    scmid: updatecli
     sourceid: furo
     disableconditions: true
     spec:

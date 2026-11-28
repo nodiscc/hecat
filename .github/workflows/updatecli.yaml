@@ -17,6 +17,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Configure git identity
+        run: |
+          git config user.name "updatecli-action"
+          git config user.email "updatecli-action@users.noreply.github.com"
+
       - name: Run updatecli
         run: make test_updatecli
         env:
