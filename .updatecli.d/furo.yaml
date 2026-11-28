@@ -24,7 +24,7 @@ sources:
 
 targets:
   setup_py_furo:
-    name: 'deps: update furo to {{ source "furo" }}'
+    name: 'update furo to {{ source "furo" }}'
     kind: file
     scmid: updatecli
     sourceid: furo
@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'deps: update furo to {{ source "furo" }}'
+    title: 'update furo to {{ source "furo" }}'
     reviewers:
       - nodiscc

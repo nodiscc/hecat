@@ -24,7 +24,7 @@ sources:
 
 targets:
   setup_py_ruamel_yaml:
-    name: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
+    name: 'update ruamel.yaml to {{ source "ruamel_yaml" }}'
     kind: file
     scmid: updatecli
     sourceid: ruamel_yaml
@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
+    title: 'update ruamel.yaml to {{ source "ruamel_yaml" }}'
     reviewers:
       - nodiscc

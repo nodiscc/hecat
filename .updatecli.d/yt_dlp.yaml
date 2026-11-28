@@ -24,7 +24,7 @@ sources:
 
 targets:
   setup_py_yt_dlp:
-    name: 'deps: update yt_dlp to {{ source "yt_dlp" }}'
+    name: 'update yt_dlp to {{ source "yt_dlp" }}'
     kind: file
     scmid: updatecli
     sourceid: yt_dlp
@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'deps: update yt_dlp to {{ source "yt_dlp" }}'
+    title: 'update yt_dlp to {{ source "yt_dlp" }}'
     reviewers:
       - nodiscc

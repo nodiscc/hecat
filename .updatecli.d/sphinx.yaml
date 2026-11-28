@@ -24,7 +24,7 @@ sources:
 
 targets:
   setup_py_sphinx:
-    name: 'deps: update sphinx to {{ source "sphinx" }}'
+    name: 'update sphinx to {{ source "sphinx" }}'
     kind: file
     scmid: updatecli
     sourceid: sphinx
@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'deps: update sphinx to {{ source "sphinx" }}'
+    title: 'update sphinx to {{ source "sphinx" }}'
     reviewers:
       - nodiscc

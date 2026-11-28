@@ -24,7 +24,7 @@ sources:
 
 targets:
   setup_py_pillow:
-    name: 'deps: update Pillow to {{ source "pillow" }}'
+    name: 'update Pillow to {{ source "pillow" }}'
     kind: file
     scmid: updatecli
     sourceid: pillow
@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'deps: update Pillow to {{ source "pillow" }}'
+    title: 'update Pillow to {{ source "pillow" }}'
     reviewers:
       - nodiscc
