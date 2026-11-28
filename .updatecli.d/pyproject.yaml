@@ -11,6 +11,7 @@ scms:
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       commitmessage:
         type: deps
+        hidecredit: true
 
 sources:
   yt_dlp:
@@ -52,6 +53,7 @@ scms:
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       commitmessage:
         type: deps
+        hidecredit: true
 
 sources:
   ruamel_yaml:
@@ -93,6 +95,7 @@ scms:
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       commitmessage:
         type: deps
+        hidecredit: true
 
 sources:
   pillow:
@@ -134,6 +137,7 @@ scms:
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       commitmessage:
         type: deps
+        hidecredit: true
 
 sources:
   sphinx:
@@ -175,6 +179,7 @@ scms:
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       commitmessage:
         type: deps
+        hidecredit: true
 
 sources:
   furo:
