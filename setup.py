@@ -34,7 +34,7 @@ setup(
         'Markdown',
         'pymdown-extensions',
         'sphinx==7.1.0',
-        'furo==2023.7.26',
+        'furo==2025.12.19',
         'myst-parser',
         'sphinx-design'
     ],
