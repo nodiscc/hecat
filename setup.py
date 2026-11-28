@@ -25,7 +25,7 @@ setup(
         ],
     },
     install_requires=[
-        'ruamel.yaml==0.17.21',
+        'ruamel.yaml==0.19.1',
         'python-dateutil',
         'requests',
         'yt_dlp==2026.10.26',
