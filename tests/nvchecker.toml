@@ -1,7 +1,0 @@
-[yt_dlp]
-source = "pypi"
-pypi = "yt_dlp"
-
-#[furo]
-#source = "pypi"
-#pypi = "furo"

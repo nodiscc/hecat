@@ -1,0 +1,23 @@
+name: Update dependencies
+on:
+  schedule:
+    - cron: '7 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  updatecli:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run updatecli
+        run: make test_updatecli
+        env:
+          UPDATECLI_GITHUB_TOKEN: ${{ secrets.UPDATECLI_TOKEN }}

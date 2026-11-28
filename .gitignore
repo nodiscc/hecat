@@ -12,6 +12,7 @@
 /tests/requirements.txt
 /trivy
 /trivy_0.43.0_Linux-64bit.tar.gz
+/updatecli
 /tests/webpages/
 tests/hecat.log
 tests/shaarli.yml

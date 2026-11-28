@@ -25,10 +25,6 @@ install: venv
 .PHONY: test # run all tests
 test: test_short test_long
 
-.PHONY: install_dev_dependencies # install requirements for development, only required by check_version target
-install_dev_dependencies: venv
-	.venv/bin/pip3 install .[dev]
-
 .PHONY: test_short # run tests except those that consume github API requests/long URL checks
 test_short: test_pylint clean test_import_shaarli test_archive_webpages test_download_video test_download_audio test_export_html_table \
     clone_awesome_selfhosted test_download_icons test_export_awesome_selfhosted_md test_awesome_lint \
@@ -122,6 +118,18 @@ test_export_html_table: install
 	mkdir -p tests/html-table
 	.venv/bin/hecat --config tests/.hecat.export_html_table.yml
 
+UPDATECLI_VERSION = 0.125.0
+
+.PHONY: install_updatecli # install updatecli binary
+install_updatecli:
+	wget -q --continue https://github.com/updatecli/updatecli/releases/download/v$(UPDATECLI_VERSION)/updatecli_Linux_x86_64.tar.gz
+	tar -xzf updatecli_Linux_x86_64.tar.gz updatecli
+	rm updatecli_Linux_x86_64.tar.gz
+
+.PHONY: test_updatecli # run updatecli in apply mode (creates PRs)
+test_updatecli: install_updatecli
+	./updatecli pipeline apply --config .updatecli.d/ --clean-git-branches=true
+
 TRIVY_VERSION=0.44.0
 TRIVY_EXIT_CODE=1
 .PHONY: scan_trivy # run trivy vulnerability scanner
@@ -130,7 +138,3 @@ scan_trivy:
 	wget --quiet --continue -O trivy_$(TRIVY_VERSION)_Linux-64bit.tar.gz https://github.com/aquasecurity/trivy/releases/download/v$(TRIVY_VERSION)/trivy_$(TRIVY_VERSION)_Linux-64bit.tar.gz
 	tar -z -x trivy -f trivy_$(TRIVY_VERSION)_Linux-64bit.tar.gz
 	./trivy --exit-code $(TRIVY_EXIT_CODE) fs tests/requirements.txt
-
-.PHONY: version_check # check for updates in python dependencies
-version_check: venv install_dev_dependencies
-	./tests/check-version.sh
