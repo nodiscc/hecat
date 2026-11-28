@@ -28,7 +28,7 @@ setup(
         'ruamel.yaml==0.17.21',
         'python-dateutil',
         'requests',
-        'yt_dlp==2026.10.26',
+        'yt_dlp==2026.11.23',
         'Pillow==13.0.0',
         'jinja2',
         'Markdown',
