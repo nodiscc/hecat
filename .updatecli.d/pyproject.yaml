@@ -1,0 +1,87 @@
+name: "Update Python dependencies"
+
+pipelineid: python_dependencies
+
+sources:
+  yt_dlp:
+    name: Get latest yt_dlp version from PyPI
+    kind: pypi
+    spec:
+      name: yt_dlp
+      versionfilter:
+        kind: latest
+  ruamel_yaml:
+    name: Get latest ruamel.yaml version from PyPI
+    kind: pypi
+    spec:
+      name: ruamel.yaml
+      versionfilter:
+        kind: latest
+  pillow:
+    name: Get latest Pillow version from PyPI
+    kind: pypi
+    spec:
+      name: Pillow
+      versionfilter:
+        kind: latest
+  sphinx:
+    name: Get latest Sphinx version from PyPI
+    kind: pypi
+    spec:
+      name: sphinx
+      versionfilter:
+        kind: latest
+  furo:
+    name: Get latest furo version from PyPI
+    kind: pypi
+    spec:
+      name: furo
+      versionfilter:
+        kind: latest
+
+targets:
+  setup_py_yt_dlp:
+    name: 'deps: update yt_dlp to {{ source "yt_dlp" }}'
+    kind: file
+    sourceid: yt_dlp
+    disableconditions: true
+    spec:
+      file: setup.py
+      matchpattern: '(yt_dlp==)[\d.]+'
+      replacepattern: '${1}{{ source "yt_dlp" }}'
+  setup_py_ruamel_yaml:
+    name: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
+    kind: file
+    sourceid: ruamel_yaml
+    disableconditions: true
+    spec:
+      file: setup.py
+      matchpattern: '(ruamel\.yaml==)[\d.]+'
+      replacepattern: '${1}{{ source "ruamel_yaml" }}'
+  setup_py_pillow:
+    name: 'deps: update Pillow to {{ source "pillow" }}'
+    kind: file
+    sourceid: pillow
+    disableconditions: true
+    spec:
+      file: setup.py
+      matchpattern: '(Pillow==)[\d.]+'
+      replacepattern: '${1}{{ source "pillow" }}'
+  setup_py_sphinx:
+    name: 'deps: update sphinx to {{ source "sphinx" }}'
+    kind: file
+    sourceid: sphinx
+    disableconditions: true
+    spec:
+      file: setup.py
+      matchpattern: '(sphinx==)[\d.]+'
+      replacepattern: '${1}{{ source "sphinx" }}'
+  setup_py_furo:
+    name: 'deps: update furo to {{ source "furo" }}'
+    kind: file
+    sourceid: furo
+    disableconditions: true
+    spec:
+      file: setup.py
+      matchpattern: '(furo==)[\d.]+'
+      replacepattern: '${1}{{ source "furo" }}'

@@ -38,11 +38,7 @@ setup(
         'myst-parser',
         'sphinx-design'
     ],
-    extras_require={
-        'dev': [
-            'nvchecker==2.22',
-        ],
-    },
+    extras_require={},
     classifiers=[
         'Development Status :: 3 - Alpha',
         'Environment :: Console',
