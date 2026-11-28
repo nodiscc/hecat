@@ -30,6 +30,11 @@ targets:
       file: setup.py
       matchpattern: '(yt_dlp==)[\d.]+'
       replacepattern: '${1}{{ source "yt_dlp" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
 ---
 name: "Update ruamel.yaml"
 pipelineid: python_dependencies_ruamel_yaml
@@ -63,6 +68,11 @@ targets:
       file: setup.py
       matchpattern: '(ruamel\.yaml==)[\d.]+'
       replacepattern: '${1}{{ source "ruamel_yaml" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
 ---
 name: "Update Pillow"
 pipelineid: python_dependencies_pillow
@@ -96,6 +106,11 @@ targets:
       file: setup.py
       matchpattern: '(Pillow==)[\d.]+'
       replacepattern: '${1}{{ source "pillow" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
 ---
 name: "Update sphinx"
 pipelineid: python_dependencies_sphinx
@@ -129,6 +144,11 @@ targets:
       file: setup.py
       matchpattern: '(sphinx==)[\d.]+'
       replacepattern: '${1}{{ source "sphinx" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
 ---
 name: "Update furo"
 pipelineid: python_dependencies_furo
@@ -162,3 +182,8 @@ targets:
       file: setup.py
       matchpattern: '(furo==)[\d.]+'
       replacepattern: '${1}{{ source "furo" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
