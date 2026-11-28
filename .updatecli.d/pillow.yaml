@@ -1,18 +1,6 @@
 name: "Update Pillow"
 pipelineid: python_dependencies_pillow
 
-scms:
-  updatecli:
-    kind: github
-    spec:
-      branch: master
-      owner: nodiscc
-      repository: hecat
-      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
-      commitmessage:
-        type: deps
-        hidecredit: true
-
 sources:
   pillow:
     name: Get latest Pillow version from PyPI

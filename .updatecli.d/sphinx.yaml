@@ -1,18 +1,6 @@
 name: "Update sphinx"
 pipelineid: python_dependencies_sphinx
 
-scms:
-  updatecli:
-    kind: github
-    spec:
-      branch: master
-      owner: nodiscc
-      repository: hecat
-      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
-      commitmessage:
-        type: deps
-        hidecredit: true
-
 sources:
   sphinx:
     name: Get latest Sphinx version from PyPI
