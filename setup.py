@@ -33,7 +33,7 @@ setup(
         'jinja2',
         'Markdown',
         'pymdown-extensions',
-        'sphinx==7.1.0',
+        'sphinx==9.2.0',
         'furo==2023.7.26',
         'myst-parser',
         'sphinx-design'
