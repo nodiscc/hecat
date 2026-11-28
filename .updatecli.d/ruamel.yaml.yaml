@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'update ruamel.yaml to {{ source "ruamel_yaml" }}'
+    title: 'deps: update ruamel.yaml to {{ source "ruamel_yaml" }}'
     reviewers:
       - nodiscc

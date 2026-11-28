@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'update yt_dlp to {{ source "yt_dlp" }}'
+    title: 'deps: update yt_dlp to {{ source "yt_dlp" }}'
     reviewers:
       - nodiscc

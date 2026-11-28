@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'update furo to {{ source "furo" }}'
+    title: 'deps: update furo to {{ source "furo" }}'
     reviewers:
       - nodiscc

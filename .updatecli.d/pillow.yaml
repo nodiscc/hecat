@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'update Pillow to {{ source "pillow" }}'
+    title: 'deps: update Pillow to {{ source "pillow" }}'
     reviewers:
       - nodiscc

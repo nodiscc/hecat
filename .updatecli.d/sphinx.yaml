@@ -38,6 +38,6 @@ actions:
   pr:
     scmid: updatecli
     kind: github/pullrequest
-    title: 'update sphinx to {{ source "sphinx" }}'
+    title: 'deps: update sphinx to {{ source "sphinx" }}'
     reviewers:
       - nodiscc
