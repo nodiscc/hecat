@@ -105,7 +105,7 @@ def wget(step, item, wget_output_directory):
     stdout_dest = subprocess.PIPE if wget_quiet else sys.stdout
     stderr_dest = subprocess.PIPE if wget_quiet else sys.stderr
 
-    wget_process = subprocess.Popen([wget_bin,
+    with subprocess.Popen([wget_bin,
                                      '--continue',
                                      '--span-hosts',
                                      '--adjust-extension',
@@ -121,8 +121,8 @@ def wget(step, item, wget_output_directory):
                                    cwd=wget_output_directory,
                                    stdout=stdout_dest,
                                    stderr=stderr_dest,
-                                   universal_newlines=True)
-    _, stderr = wget_process.communicate()
+                                   universal_newlines=True) as wget_process:
+        _, stderr = wget_process.communicate()
 
     if wget_quiet and wget_process.returncode != 0 and stderr:
         logging.warning('wget error output for %s: %s', item['url'], stderr.strip())
