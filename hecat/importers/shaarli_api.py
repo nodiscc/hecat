@@ -50,7 +50,7 @@ def import_shaarli_json(step):
         previous_data = load_yaml_data(step['module_options']['output_file'])
         previous_data = {d['url']: d for d in previous_data}
         for d in new_data:
-            previous_data.setdefault(d['url'], dict()).update(d)
+            previous_data.setdefault(d['url'], {}).update(d)
         final_data = sorted(list(previous_data.values()),
                             key=lambda x: x[step['module_options']['sort_by']],
                             reverse=step['module_options']['sort_reverse'])
