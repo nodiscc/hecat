@@ -280,9 +280,7 @@ def render_markdown_list_item(software):
 
 def render_markdown_toc(*args):
     """render a markdown-formatted table of contents"""
-    markdown = ''
-    for i in args:
-        markdown += i
+    markdown = ''.join(args)
     markdown_toc = '\n--------------------\n\n## Table of contents\n\n'
     # DEBT factorize
     for line in markdown.split('\n'):
