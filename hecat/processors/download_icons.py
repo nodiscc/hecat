@@ -207,9 +207,8 @@ def preflight_head(session, icon_url, timeout, max_download_bytes, allowed_mime_
 
 def download_icon_to_temp(session, icon_url, output_directory, timeout, max_download_bytes, allowed_mime_types):
     """download icon data to a temporary file with strict byte cap enforcement. On any error return, the temp file is cleaned up before returning"""
-    temp_file = tempfile.NamedTemporaryFile(dir=output_directory, suffix='.download', delete=False)
-    temp_path = temp_file.name
-    temp_file.close()
+    with tempfile.NamedTemporaryFile(dir=output_directory, suffix='.download', delete=False) as temp_file:
+        temp_path = temp_file.name
     logging.debug('allocated tempfile %s for %s', temp_path, icon_url)
     bytes_written = 0
     server_mime = None
