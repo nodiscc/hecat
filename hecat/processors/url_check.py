@@ -82,13 +82,12 @@ def check_urls(step):
                     logging.info('[%s/%s] skipping URL %s, matches exclude_regex', current_item_index, total_item_count, item[key_name])
                     skipped_count = skipped_count + 1
                     continue
-                else:
-                    if item[key_name] not in checked_urls:
-                        if check_return_code(item[key_name], current_item_index, total_item_count, errors):
-                            success_count = success_count + 1
-                        else:
-                            error_count = error_count + 1
-                        checked_urls.append(item[key_name])
+                if item[key_name] not in checked_urls:
+                    if check_return_code(item[key_name], current_item_index, total_item_count, errors):
+                        success_count = success_count + 1
+                    else:
+                        error_count = error_count + 1
+                    checked_urls.append(item[key_name])
             except KeyError:
                 pass
         current_item_index = current_item_index + 1
