@@ -1,7 +1,9 @@
 """hecat - common utilities"""
 import logging
 import os
+import re
 import sys
+import unicodedata
 
 import ruamel.yaml
 
@@ -14,25 +16,14 @@ def list_files(directory):
     return source_files
 
 def to_kebab_case(string):
-    """convert a string to kebab-case, remove some special characters"""
-    replacements = {
-        ' ': '-',
-        ':': '-',
-        '(': '',
-        ')': '',
-        '&': '',
-        '/': '',
-        ',': '',
-        '*': '',
-        '\\': '',
-        '<': '',
-        '>': '',
-        '|': '',
-        '?': '',
-        '"': '',
-    }
-    newstring = string.translate(str.maketrans(replacements)).lower()
-    return newstring
+    """convert a string to kebab-case, keeping only letters, digits and single hyphens"""
+    slug = unicodedata.normalize('NFC', string).lower()
+    slug = re.sub("['’]", '', slug)
+    slug = re.sub(r'[\W_]+', '-', slug)
+    slug = slug.strip('-')
+    if not slug:
+        raise ValueError('cannot convert {!r} to kebab-case'.format(string))
+    return slug
 
 def load_yaml_data(path, sort_key=False):
     """load data from YAML source files

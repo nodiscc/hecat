@@ -347,7 +347,7 @@ def render_item_page(step, item_type, item, software_list, icon_files=None):
         markdown_page = '{}{}{}{}'.format(markdown_fieldlist, markdown_page_header, content_header, markdown_software_list)
     else:
         markdown_page = markdown_page_header
-    output_file_name = output_dir + to_kebab_case(item['name'] + '.md')
+    output_file_name = output_dir + to_kebab_case(item['name']) + '.md'
     with open(output_file_name, 'w+', encoding="utf-8") as outfile:
         logging.debug('writing output file %s', output_file_name)
         outfile.write(markdown_page)
@@ -357,7 +357,7 @@ def render_markdown_toctree(tags):
     logging.debug('rendering toctree')
     tags_files_list = ''
     for tag in tags:
-        tag_file_name = 'tags/' + to_kebab_case(tag['name'] + '.md')
+        tag_file_name = 'tags/' + to_kebab_case(tag['name']) + '.md'
         tags_files_list = '{}\n{}'.format(tags_files_list, tag_file_name)
     markdown_toctree = '\n```{{toctree}}\n:maxdepth: 1\n:hidden:\n{}\n```\n\n'.format(tags_files_list)
     return markdown_toctree

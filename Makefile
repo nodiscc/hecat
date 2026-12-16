@@ -26,12 +26,16 @@ install: venv
 test: test_short test_long
 
 .PHONY: test_short # run tests except those that consume github API requests/long URL checks
-test_short: test_pylint clean test_import_shaarli test_archive_webpages test_download_video test_download_audio test_export_html_table \
+test_short: test_pylint clean test_unit test_import_shaarli test_archive_webpages test_download_video test_download_audio test_export_html_table \
     clone_awesome_selfhosted test_download_icons test_export_awesome_selfhosted_md test_awesome_lint \
     test_export_awesome_selfhosted_html
 
 .PHONY: test_long # run long tests
 test_long: test_process_awesome_selfhosted
+
+.PHONY: test_unit # run unit tests
+test_unit: install
+	.venv/bin/python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 .PHONY: test_pylint # run linter (non blocking)
 test_pylint: install

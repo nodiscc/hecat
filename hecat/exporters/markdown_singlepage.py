@@ -287,10 +287,10 @@ def render_markdown_toc(*args):
     # DEBT factorize
     for line in markdown.split('\n'):
         if line.startswith('## '):
-            toc_entry = '- [{}](#{})\n'.format(line[3:], to_kebab_case(line)[3:])
+            toc_entry = '- [{}](#{})\n'.format(line[3:], to_kebab_case(line[3:]))
             markdown_toc = markdown_toc + toc_entry
         if line.startswith('### '):
-            toc_entry = '  - [{}](#{})\n'.format(line[4:], to_kebab_case(line)[4:])
+            toc_entry = '  - [{}](#{})\n'.format(line[4:], to_kebab_case(line[4:]))
             markdown_toc = markdown_toc + toc_entry
     markdown_toc = markdown_toc + '\n--------------------'
     return markdown_toc
