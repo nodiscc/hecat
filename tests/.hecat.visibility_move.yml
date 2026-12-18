@@ -1,0 +1,7 @@
+steps:
+  - name: archive webpages (visibility move)
+    module: processors/archive_webpages
+    module_options:
+      data_file: tests/visibility-move.yml
+      only_tags: ['doc']
+      output_directory: tests/webpages-visibility
