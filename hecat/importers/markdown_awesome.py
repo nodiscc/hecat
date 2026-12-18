@@ -67,7 +67,17 @@ def load_markdown_list_sections(source_file):
         sections[-1]['text'] = sections[-1]['text'].split('## ')[0]
     return sections
 
-def import_software(section, step, errors):
+def check_slug_collision(slug, name, slugs, category, errors):
+    """detect when two distinct names map to the same kebab-case slug, return True on collision"""
+    if slug in slugs and slugs[slug] != name:
+        error_msg = '{}: name collision: {!r} and {!r} both map to {}'.format(category, slugs[slug], name, slug)
+        logging.error(error_msg)
+        errors.append(error_msg)
+        return True
+    slugs[slug] = name
+    return False
+
+def import_software(section, step, errors, slugs):
     """import all list items from a markdown section/category, to software yaml definitions/files"""
     entries = re.findall("^- .*", section['text'], re.MULTILINE)
     for line in entries:
@@ -103,9 +113,11 @@ def import_software(section, step, errors):
         if matches.group('depends_3rdparty'):
             entry['depends_3rdparty'] = True
 
-        dest_file = '{}/{}'.format(
-            step['module_options']['output_directory'] + '/software',
-            to_kebab_case(matches.group('name')) + '.yml')
+        slug = to_kebab_case(matches.group('name'))
+        if check_slug_collision(slug, matches.group('name'), slugs, 'software', errors):
+            continue
+        dest_file = '{}/{}.yml'.format(
+            step['module_options']['output_directory'] + '/software', slug)
         if os.path.exists(dest_file):
             logging.debug('overwriting target file %s', dest_file)
         while True:
@@ -162,12 +174,14 @@ def extract_description(section):
             description = description_markdown[1]
     return description
 
-def import_tag(section, step):
+def import_tag(section, step, errors, slugs):
     """create a tag/category yaml file given a source markdown section/category"""
     if 'overwrite_tags' not in step['module_options']:
         step['module_options']['overwrite_tags'] = False
-    dest_file = '{}/{}'.format(
-        step['module_options']['output_directory'] + '/tags', to_kebab_case(section['title']) + '.yml')
+    slug = to_kebab_case(section['title'])
+    if check_slug_collision(slug, section['title'], slugs, 'tag', errors):
+        return
+    dest_file = '{}/{}.yml'.format(step['module_options']['output_directory'] + '/tags', slug)
     if os.path.exists(dest_file):
         if not step['module_options']['overwrite_tags']:
             logging.debug('file %s already exists, not overwriting it', dest_file)
@@ -196,7 +210,7 @@ def import_tag(section, step):
         except FileNotFoundError:
             os.mkdir(step['module_options']['output_directory'] + '/tags')
 
-def import_platforms(yaml_software_files, step):
+def import_platforms(yaml_software_files, step, errors):
     """builds a list of language/platforms from all software/YAML files,
     creates corresponding platform/*.yml files"""
     platforms = []
@@ -205,9 +219,12 @@ def import_platforms(yaml_software_files, step):
             data = yaml.load(file)
             platforms = platforms + data['platforms']
     platforms = list(set(platforms))
+    slugs = {}
     for platform in platforms:
-        dest_file = '{}/{}'.format(
-            step['module_options']['output_directory'] + '/platforms', to_kebab_case(platform) + '.yml')
+        slug = to_kebab_case(platform)
+        if check_slug_collision(slug, platform, slugs, 'platform', errors):
+            continue
+        dest_file = '{}/{}.yml'.format(step['module_options']['output_directory'] + '/platforms', slug)
         if os.path.exists(dest_file):
             logging.debug('overwriting target file %s', dest_file)
         with open(dest_file, 'w+', encoding="utf-8") as yaml_file:
@@ -242,12 +259,14 @@ def import_markdown_awesome(step):
     """
     errors = []
     sections = load_markdown_list_sections(step['module_options']['source_file'])
+    software_slugs = {}
+    tag_slugs = {}
     for section in sections:
-        import_software(section, step, errors)
-        import_tag(section, step)
+        import_software(section, step, errors, software_slugs)
+        import_tag(section, step, errors, tag_slugs)
+    yaml_software_files = list_files(step['module_options']['output_directory'] + '/software')
+    import_platforms(yaml_software_files, step, errors)
     if errors:
         logging.error("There were errors during processing")
         sys.exit(1)
-    yaml_software_files = list_files(step['module_options']['output_directory'] + '/software')
-    import_platforms(yaml_software_files, step)
     import_licenses(step)
