@@ -15,9 +15,19 @@ def list_files(directory):
             source_files.append(file)
     return source_files
 
+# names which cannot be expressed in kebab-case and would collide with other slugs
+# add an entry only when a real name is mangled or collides (see https://github.com/nodiscc/hecat/issues/199)
+KEBAB_CASE_OVERRIDES = {
+    'c#': 'c-sharp',
+    'c++': 'cpp',
+    '.net': 'dotnet',
+}
+
 def to_kebab_case(string):
     """convert a string to kebab-case: keep letters/digits, replace runs of other characters with a single dash"""
     slug = unicodedata.normalize('NFC', string).lower()
+    if slug in KEBAB_CASE_OVERRIDES:
+        return KEBAB_CASE_OVERRIDES[slug]
     slug = re.sub(r"['\u2019]", '-', slug)
     slug = re.sub(r'[\W_]+', '-', slug, flags=re.UNICODE)
     slug = slug.strip('-')
