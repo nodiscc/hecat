@@ -15,6 +15,7 @@ __pycache__/
 /trivy_0.43.0_Linux-64bit.tar.gz
 /updatecli
 /tests/webpages/
+/tests/webpages-visibility/
 tests/hecat.log
 tests/shaarli.yml
 .vscode/tasks.json

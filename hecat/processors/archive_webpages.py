@@ -50,6 +50,8 @@ Data file format (output of import_shaarli module):
   private: false
   archive_path: 1234/solar.lowtechmagazine.com/2016/...-fertilizers.html # (added automatically) path to the local archived page, relative to output_directory/{public,private}/
 
+When an item's 'private' flag changes between runs, its archive directory is moved to the matching visibility subdirectory (no re-download needed)
+
 Source directory structure:
 └── shaarli.yml
 
@@ -228,6 +230,23 @@ def get_local_archive_dir(output_directory, item):
     return f"{output_directory}/{visibility}/{item['id']}"
 
 
+def handle_visibility_change(output_directory, item):
+    """Move an archived item's directory to the visibility matching its current 'private' flag.
+    archive_path does not include the visibility prefix, so no data file update is needed."""
+    if item.get('archive_path') is None:
+        return False
+    expected_dir = get_local_archive_dir(output_directory, item)
+    if os.path.isdir(expected_dir):
+        return False
+    other_visibility = 'private' if not item['private'] else 'public'
+    stale_dir = f"{output_directory}/{other_visibility}/{item['id']}"
+    if os.path.isdir(stale_dir):
+        logging.info('item %s changed visibility: moving archive from %s to %s', item['id'], stale_dir, expected_dir)
+        shutil.move(stale_dir, expected_dir)
+        return True
+    return False
+
+
 def is_item_excluded(item, module_options):
     """Check if item should be excluded based on tags or regex patterns
     Returns: (is_excluded: bool, excluded_by_tags: bool, excluded_by_regex: bool)
@@ -336,6 +355,8 @@ def archive_webpages(step):
 
     for item in items:
         local_archive_dir = get_local_archive_dir(step['module_options']['output_directory'], item)
+
+        handle_visibility_change(step['module_options']['output_directory'], item)
 
         # Check if item should be excluded (tags or regex)
         is_excluded, excluded_by_tags, excluded_by_regex = is_item_excluded(item, step['module_options'])

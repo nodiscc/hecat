@@ -1,0 +1,6 @@
+- id: 4242
+  url: https://example.org/
+  tags:
+    - doc
+  private: true
+  archive_path: 4242/example.org/index.html
