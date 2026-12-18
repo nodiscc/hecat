@@ -218,7 +218,7 @@ def check_boolean_attributes(software, errors):
 def check_filename_is_kebab_case_software_name(filename, single_yaml_data, errors):
     """check if the filename of a yaml match the kebab-case version of the name attribute inside that file"""
     if not filename == to_kebab_case(single_yaml_data['name']) + '.yml':
-        message = '{}: file should be named {}'.format(filename, to_kebab_case(single_yaml_data['name'] + '.yml'))
+        message = '{}: file should be named {}.yml'.format(filename, to_kebab_case(single_yaml_data['name']))
         log_exception(message, errors, severity=logging.error)
 
 
