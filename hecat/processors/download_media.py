@@ -145,6 +145,21 @@ def build_ydl_options(module_options, is_audio=False):
     return ydl_opts
 
 
+def resolve_output_filepath(ydl, info):
+    """Return the final post-processed output filepath from yt-dlp info.
+
+    After post-processing (e.g. FFmpegExtractAudio), yt-dlp records the actual
+    output path in info['requested_downloads'][0]['filepath'], whereas
+    ydl.prepare_filename(info) still reflects the pre-processed extension.
+    """
+    requested_downloads = info.get('requested_downloads')
+    if requested_downloads and isinstance(requested_downloads, list):
+        filepath = requested_downloads[0].get('filepath')
+        if filepath:
+            return filepath
+    return ydl.prepare_filename(info)
+
+
 def download_single_item(item, items, ydl_opts, filename_key, error_key, step, abort_on_error=False):
     """Download a single media item using yt-dlp and update the data file.
 
@@ -176,7 +191,7 @@ def download_single_item(item, items, ydl_opts, filename_key, error_key, step, a
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(item['url'], download=True)
                 if info is not None:
-                    outpath = ydl.prepare_filename(info)
+                    outpath = resolve_output_filepath(ydl, info)
                     # Update item directly (it's a reference to the dict in items list)
                     item[filename_key] = outpath
                     item.pop(error_key, None)
